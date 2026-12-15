@@ -138,29 +138,13 @@
       .stat-strip span{display:inline-flex;align-items:center;gap:8px}
       .stat-strip .grey-dot{width:7px;height:7px;border-radius:50%;background:#c6c8cd}
       .ca-pill{
-        display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;max-width:560px;margin-top:22px;
+        display:flex;width:fit-content;max-width:100%;align-items:center;margin-top:22px;
         background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-        border:1px solid rgba(255,255,255,.95);border-radius:16px;padding:8px 8px 8px 16px;
+        border:1px solid rgba(255,255,255,.95);border-radius:999px;padding:10px 16px;
         box-shadow:0 14px 34px -20px rgba(64,52,120,.35);
       }
       .ca-pill .ca-live{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;white-space:nowrap}
-      .ca-pill .ca-addr{
-        font-family:var(--mono);font-size:12px;color:#5b5e66;letter-spacing:-.01em;
-        word-break:break-all;flex:1 1 220px;min-width:0;line-height:1.45;
-      }
-      .ca-copy{
-        flex:none;border:none;background:var(--ink);color:#fff;border-radius:10px;
-        padding:9px 16px;font-size:13px;font-weight:600;min-height:2.5rem;transition:.18s;
-        display:inline-flex;align-items:center;gap:7px;
-      }
-      .ca-copy:hover{background:#26262e;transform:translateY(-1px)}
-      .ca-copy.copied{background:var(--green-dark)}
-      footer .ca-pill{margin-top:16px;max-width:340px}
-      @media (max-width:560px){
-        .ca-pill{padding:12px 12px 12px 16px}
-        .ca-pill .ca-addr{flex-basis:100%;order:3}
-        .ca-copy{margin-left:auto}
-      }
+      footer .ca-pill{margin-top:16px}
 
       .hero-art{position:relative;min-height:480px}
       .hero-art .rings{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;width:100%;height:100%}
@@ -690,11 +674,6 @@
           </div>
           <div class="ca-pill">
             <span class="ca-live"><span class="dot"></span>$FOLD is live on Pons</span>
-            <span class="ca-addr">0x3357f6df0a38e5d8274110139ce9fec8f92b044a</span>
-            <button class="ca-copy" type="button" data-copy-ca="0x3357f6df0a38e5d8274110139ce9fec8f92b044a" aria-label="Copy $FOLD contract address">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span>Copy CA</span>
-            </button>
           </div>
           <div class="stat-strip">
             <span><span class="dot"></span><span data-live-label>Markets loading</span></span>
@@ -1097,11 +1076,6 @@
             </a>
             <div class="ca-pill">
               <span class="ca-live"><span class="dot"></span>$FOLD is live on Pons</span>
-              <span class="ca-addr">0x3357f6df0a38e5d8274110139ce9fec8f92b044a</span>
-              <button class="ca-copy" type="button" data-copy-ca="0x3357f6df0a38e5d8274110139ce9fec8f92b044a" aria-label="Copy $FOLD contract address">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span>Copy CA</span>
-              </button>
             </div>
           </div>
           <div>
@@ -1212,40 +1186,6 @@
           clearTimeout(toastTimer);
           toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3400);
         }
-
-        /* ---------- Copy $FOLD contract address ---------- */
-        $$("[data-copy-ca]").forEach(function(btn){
-          btn.addEventListener("click", function(){
-            var ca = btn.getAttribute("data-copy-ca");
-            var label = btn.querySelector("span");
-            function done(){
-              btn.classList.add("copied");
-              if(label) label.textContent = "Copied ✓";
-              showToast("$FOLD contract address copied: " + ca);
-              setTimeout(function(){
-                btn.classList.remove("copied");
-                if(label) label.textContent = "Copy CA";
-              }, 2200);
-            }
-            function fallback(){
-              var ta = document.createElement("textarea");
-              ta.value = ca;
-              ta.setAttribute("readonly", "");
-              ta.style.position = "fixed";
-              ta.style.opacity = "0";
-              document.body.appendChild(ta);
-              ta.select();
-              try { document.execCommand("copy"); done(); }
-              catch(e){ showToast("Copy failed — the CA is " + ca); }
-              document.body.removeChild(ta);
-            }
-            if(navigator.clipboard && navigator.clipboard.writeText){
-              navigator.clipboard.writeText(ca).then(done, fallback);
-            } else {
-              fallback();
-            }
-          });
-        });
 
         /* ---------- Wallet: EIP-6963 discovery + EIP-1193, Robinhood Chain 4663 ---------- */
         var modal = $("#walletModal");
